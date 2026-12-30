@@ -32,11 +32,18 @@ const cspReportOnly = [
 
 const nextConfig: NextConfig = {
   images: {
+    // Plano Hobby: 5 mil transformações/mês e, acima disso, foto nova devolve
+    // 402. Cada upload gera um nome novo, então o cache longo é seguro; poucos
+    // degraus de largura limitam as variantes por foto.
+    minimumCacheTTL: 2678400, // 31 dias
+    deviceSizes: [640, 828, 1080],
+    imageSizes: [64, 128, 256, 384],
     remotePatterns: [
       {
         protocol: "https",
         hostname: "gdlegxatwylhkjcrusyk.supabase.co",
         pathname: "/storage/v1/object/public/**",
+        search: "",
       },
     ],
   },

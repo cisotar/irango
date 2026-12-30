@@ -6,6 +6,7 @@ import { MessageCircle } from "lucide-react";
 
 import { BadgeStatus } from "@/components/vitrine/BadgeStatus";
 import { fotoSegura } from "@/lib/utils/fotoSegura";
+import { imagemOtimizavel } from "@/lib/utils/imagemOtimizavel";
 import { useLojaAberta } from "@/hooks/useLojaAberta";
 
 type HeaderLojaProps = {
@@ -58,7 +59,7 @@ export function HeaderLoja({
             alt={nome}
             width={64}
             height={64}
-            unoptimized
+            unoptimized={!imagemOtimizavel(logo)}
             className="size-16 shrink-0 rounded-full border-2 border-white/35 object-cover"
           />
         ) : (
