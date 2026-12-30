@@ -2,7 +2,6 @@ import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { listarFormasPagamento } from "@/lib/supabase/queries/entregaPagamento";
 import {
   salvarFormaPagamento,
@@ -11,6 +10,7 @@ import {
   salvarQrPix,
 } from "@/lib/actions/pagamento";
 import { PagamentosClient } from "./PagamentosClient";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Página de formas de pagamento (issue 047). Server Component.
@@ -23,7 +23,7 @@ import { PagamentosClient } from "./PagamentosClient";
 export default async function PagamentosPage(): Promise<ReactElement> {
   const supabase = await createClient();
 
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

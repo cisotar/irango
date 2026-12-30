@@ -2,7 +2,6 @@ import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { buscarCategorias } from "@/lib/supabase/queries/categorias";
 import { buscarProdutosDoLojista } from "@/lib/supabase/queries/produtos";
 import {
@@ -25,6 +24,7 @@ import {
   salvarOcultacoesOpcionais,
 } from "@/lib/actions/opcional";
 import { OpcionaisClient } from "./OpcionaisClient";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Gestão da biblioteca de opcionais do lojista (issues 088/089). Server Component.
@@ -37,7 +37,7 @@ import { OpcionaisClient } from "./OpcionaisClient";
 export default async function OpcionaisPage(): Promise<ReactElement> {
   const supabase = await createClient();
 
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

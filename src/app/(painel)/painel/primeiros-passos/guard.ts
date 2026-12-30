@@ -3,12 +3,12 @@ import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import {
-  buscarLojaDoDono,
   type LojaCompleta,
 } from "@/lib/supabase/queries/lojas";
 import { carregarProntidaoPublicacao } from "@/lib/supabase/queries/publicacao";
 import { decidirPrimeirosPassos } from "@/lib/utils/acessoPainel";
 import type { EstadoProntidao } from "@/lib/utils/publicacao";
+import { lojaDoRequest, usuarioDoRequest } from "@/lib/auth/sessaoPainel";
 
 export type ContextoAssistente = {
   loja: LojaCompleta;
@@ -25,9 +25,9 @@ type Leitura = { tipo: "erro" } | ({ tipo: "ok" } & ContextoAssistente);
 const lerAssistente = cache(async (): Promise<Leitura> => {
   try {
     const supabase = await createClient();
-    const user = (await supabase.auth.getUser()).data.user;
+    const user = await usuarioDoRequest();
     if (!user) return { tipo: "erro" };
-    const loja = await buscarLojaDoDono(supabase);
+    const loja = await lojaDoRequest();
     if (!loja) return { tipo: "erro" };
     const estado = await carregarProntidaoPublicacao(supabase, loja);
     return { tipo: "ok", loja, estado };

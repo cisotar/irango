@@ -6,10 +6,10 @@ import { RankingClientesFieis } from "@/components/painel/RankingClientesFieis";
 import { RelatorioVendas } from "@/components/painel/RelatorioVendas";
 import { salvarCicloVendas } from "@/lib/actions/vendas";
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { lerParamsVendas } from "@/lib/validacoes/vendas";
 import { carregarRankingClientes } from "@/lib/vendas/carregarRankingClientes";
 import { carregarRelatorioVendas } from "@/lib/vendas/carregarRelatorioVendas";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 const BASE = "/painel/vendas";
 
@@ -27,7 +27,7 @@ export default async function VendasPage({
   const { filtros, ranking, avisoFiltros } = lerParamsVendas(await searchParams);
 
   const supabase = await createClient();
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) redirect("/painel");
 
   const agora = new Date();

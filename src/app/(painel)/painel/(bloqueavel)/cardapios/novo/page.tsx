@@ -1,13 +1,12 @@
 import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
-import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { criarCardapio } from "@/lib/actions/cardapio";
 import { horaLocalNoFuso, rotuloFusoLoja } from "@/lib/utils/fusoLoja";
 import { ROTA_CARDAPIOS_LOJISTA } from "@/lib/utils/rotasCardapios";
 import { FormVigencia } from "@/components/painel/FormVigencia";
 import { CabecalhoPagina } from "@/components/painel/CabecalhoPagina";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 export const dynamic = "force-dynamic";
 
@@ -21,8 +20,7 @@ export const dynamic = "force-dynamic";
  * para configuração SALVA (design §9.4).
  */
 export default async function NovoCardapioPage(): Promise<ReactElement> {
-  const supabase = await createClient();
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

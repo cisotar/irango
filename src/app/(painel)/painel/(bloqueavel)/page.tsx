@@ -2,9 +2,9 @@ import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { listarPedidosDoDono } from "@/lib/supabase/queries/pedidos";
 import { DashboardLoja } from "@/components/painel/DashboardLoja";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Dashboard do lojista (issue 048). Server Component — casca fina (issue 122).
@@ -17,7 +17,7 @@ import { DashboardLoja } from "@/components/painel/DashboardLoja";
 export default async function DashboardPage(): Promise<ReactElement> {
   const supabase = await createClient();
 
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

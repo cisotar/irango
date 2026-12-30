@@ -2,7 +2,6 @@ import type { ReactElement } from "react";
 import { notFound, redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import {
   buscarCardapioPorId,
   buscarCardapiosComProdutos,
@@ -34,6 +33,7 @@ import { DetalheDoCardapio } from "@/components/painel/DetalheDoCardapio";
 import type { ItemDoCardapio } from "@/components/painel/ItensDoCardapio";
 import type { GrupoDoSheet } from "@/components/painel/SheetAdicionarItens";
 import { formatarMoeda } from "@/lib/utils/formatarMoeda";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 export const dynamic = "force-dynamic";
 
@@ -55,7 +55,7 @@ export default async function CardapioDetalhePage({
   const { cardapioId } = await params;
   const supabase = await createClient();
 
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

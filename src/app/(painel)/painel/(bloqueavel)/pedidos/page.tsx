@@ -2,10 +2,10 @@ import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { listarPedidosDoDono } from "@/lib/supabase/queries/pedidos";
 import { paraLinhaPedido } from "@/lib/utils/paraLinhaPedido";
 import { PedidosClient } from "./PedidosClient";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Gestão de pedidos do lojista (issue 049). Server Component.
@@ -18,7 +18,7 @@ import { PedidosClient } from "./PedidosClient";
 export default async function PedidosPage(): Promise<ReactElement> {
   const supabase = await createClient();
 
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

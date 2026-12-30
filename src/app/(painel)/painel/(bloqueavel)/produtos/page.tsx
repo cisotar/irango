@@ -2,7 +2,6 @@ import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import {
   buscarProdutosDoLojista,
   buscarOpcionaisPorCategoria,
@@ -55,6 +54,7 @@ import { rotuloFusoLoja } from "@/lib/utils/fusoLoja";
 import { projetarFrequenciasDoPainel } from "@/lib/utils/frequenciaPainel";
 import { ROTA_CARDAPIOS_LOJISTA } from "@/lib/utils/rotasCardapios";
 import { ProdutosClient } from "./ProdutosClient";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Página de gestão de produtos do lojista (issue 044). Server Component.
@@ -67,7 +67,7 @@ import { ProdutosClient } from "./ProdutosClient";
 export default async function ProdutosPage(): Promise<ReactElement> {
   const supabase = await createClient();
 
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

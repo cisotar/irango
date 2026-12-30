@@ -1,11 +1,10 @@
 import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
-import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { montarTemaInicial } from "@/lib/utils/tema";
 import { salvarTema } from "@/lib/actions/loja";
 import { TemaClient } from "./TemaClient";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Página de tema (issue 042). Server Component.
@@ -14,9 +13,7 @@ import { TemaClient } from "./TemaClient";
  * (030), que valida cada cor como hex `#RRGGBB` no servidor (sem injeção CSS).
  */
 export default async function TemaPage(): Promise<ReactElement> {
-  const supabase = await createClient();
-
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

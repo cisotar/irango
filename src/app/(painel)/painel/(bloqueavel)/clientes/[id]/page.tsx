@@ -5,7 +5,6 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CabecalhoPagina } from "@/components/painel/CabecalhoPagina";
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { buscarClienteDaLoja } from "@/lib/supabase/queries/clientes";
 import { listarPedidosDoClienteNaLoja } from "@/lib/supabase/queries/pedidos";
 import { paraLinhaCliente } from "@/lib/utils/linhaCliente";
@@ -13,6 +12,7 @@ import { paraLinhaPedido } from "@/lib/utils/paraLinhaPedido";
 import { POR_PAGINA_PEDIDOS_CLIENTE } from "@/lib/validacoes/paginacao";
 import { schemaUuid } from "@/lib/validacoes/uuid";
 import { PedidosDoCliente } from "./PedidosDoCliente";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Detalhe do cliente na base da loja (issue 347, spec cliente-base-do-lojista).
@@ -34,7 +34,7 @@ export default async function DetalheClientePage({
   const clienteId = valido.data;
 
   const supabase = await createClient();
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) redirect("/painel");
 
   const cliente = await buscarClienteDaLoja(supabase, clienteId);

@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { CabecalhoPagina } from "@/components/painel/CabecalhoPagina";
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { listarClientesDaLoja } from "@/lib/supabase/queries/clientes";
 import { paginaDeClientes, type PaginaClientes } from "@/lib/utils/linhaCliente";
 import { mesDeReferencia, nomeDoMes } from "@/lib/utils/mesDeReferencia";
 import { codigoDoErro } from "@/lib/utils/codigoDoErro";
 import { POR_PAGINA_CLIENTES } from "@/lib/validacoes/paginacao";
 import { ListaClientes } from "./ListaClientes";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Base de clientes do lojista (issues 346/347, spec cliente-base-do-lojista).
@@ -31,7 +31,7 @@ export default async function ClientesPage({
   const filtrar = aniversariantes === "1";
 
   const supabase = await createClient();
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) redirect("/painel");
 
   const mesAtual = mesDeReferencia(new Date(), loja.timezone);

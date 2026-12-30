@@ -2,7 +2,6 @@ import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import {
   buscarPlanoAtivo,
   listarPlanosAtivos,
@@ -22,6 +21,7 @@ import {
   cancelarAssinatura,
 } from "@/lib/actions/assinatura";
 import { temAssinaturaAtiva } from "@/components/painel/rotulosAssinatura";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Central de assinatura do lojista (issue 081, modelo de billing próprio).
@@ -39,7 +39,7 @@ import { temAssinaturaAtiva } from "@/components/painel/rotulosAssinatura";
 export default async function AssinaturaPage(): Promise<ReactElement> {
   const supabase = await createClient();
 
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

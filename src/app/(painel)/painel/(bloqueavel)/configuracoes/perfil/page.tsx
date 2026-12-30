@@ -2,7 +2,6 @@ import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { carregarProntidaoPublicacao } from "@/lib/supabase/queries/publicacao";
 import { mensagemPendencia, podePublicarLoja } from "@/lib/utils/publicacao";
 import { salvarPerfil, definirPublicacao } from "@/lib/actions/loja";
@@ -11,6 +10,7 @@ import { enviarImagemGaleria, listarImagensGaleria } from "@/lib/actions/galeria
 import { CartaoPublicacao } from "@/components/painel/CartaoPublicacao";
 import { PerfilClient } from "./PerfilClient";
 import { perfilInicialDaLoja } from "./perfilInicial";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Página de perfil da loja (issue 040). Server Component.
@@ -22,7 +22,7 @@ import { perfilInicialDaLoja } from "./perfilInicial";
 export default async function PerfilPage(): Promise<ReactElement> {
   const supabase = await createClient();
 
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }
