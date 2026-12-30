@@ -24,6 +24,7 @@ import type { ProdutoModalDados } from "@/components/vitrine/ProdutoModal";
 import { SeloDesconto } from "@/components/vitrine/SeloDesconto";
 import { abrirProdutoEmFoco } from "@/hooks/useProdutoEmFoco";
 import { fotoSegura } from "@/lib/utils/fotoSegura";
+import { imagemOtimizavel } from "@/lib/utils/imagemOtimizavel";
 import { rotuloPrecoAcessivel } from "@/lib/utils/rotuloPrecoAcessivel";
 import type {
   LinkExternoValidado,
@@ -265,7 +266,7 @@ export function ModalSazonal({
                                 alt=""
                                 width={112}
                                 height={112}
-                                unoptimized
+                                unoptimized={!imagemOtimizavel(foto)}
                                 className="size-full object-cover"
                               />
                             ) : (

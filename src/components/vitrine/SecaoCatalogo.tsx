@@ -277,13 +277,15 @@ export function SecaoCatalogo({
             </div>
           ) : (
             <div className={CLASSES_GRADE}>
-              {secao.produtos.map((produto) => (
+              {secao.produtos.map((produto, posicao) => (
                 <CardProduto
                   // `key` continua sendo `produto.id`: chave só precisa ser
                   // única ENTRE IRMÃOS, e cada seção tem seu próprio laço.
                   // Trocá-la por uma composta remontaria o card à toa (RN-16).
                   key={produto.id}
                   produto={produto}
+                  // As 4 primeiras da 1ª seção são candidatas a LCP.
+                  prioridade={indice === 0 && posicao < 4}
                   idNaSecao={idNaSecao(ancora, produto.id)}
                   termo={termo}
                   rotuloIndisponivel={rotulosVigencia[produto.id]}

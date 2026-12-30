@@ -62,7 +62,7 @@ describe("render com logoUrl https válida — crit. 2", () => {
 
   it("renderiza elemento <img> com o src fornecido", () => {
     const html = render({ logoUrl });
-    // next/image com unoptimized renderiza <img src="..."> diretamente
+    // Host fora do Storage do projeto fica `unoptimized`: <img> com o src cru.
     expect(html).toContain(`src="${logoUrl}"`);
   });
 

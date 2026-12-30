@@ -10,6 +10,7 @@ import { PrecoProduto } from "@/components/vitrine/PrecoProduto";
 import { SeloDesconto } from "@/components/vitrine/SeloDesconto";
 import { TextoRealcado } from "@/components/vitrine/TextoRealcado";
 import type { ProdutoVitrine } from "@/lib/utils/catalogoVitrine";
+import { imagemOtimizavel } from "@/lib/utils/imagemOtimizavel";
 import { fotoSegura } from "@/lib/utils/fotoSegura";
 import { rotuloPrecoAcessivel } from "@/lib/utils/rotuloPrecoAcessivel";
 
@@ -51,6 +52,8 @@ type CardProdutoProps = {
    * CTA de adicionar, e a autoridade é a Server Action (RN-08).
    */
   onAdicionar: () => void;
+  /** Foto acima da dobra: carrega sem `lazy` e com prioridade alta (LCP). */
+  prioridade?: boolean;
 };
 
 /**
@@ -72,6 +75,7 @@ type CardProdutoProps = {
  * prontos do servidor (regra 6 do contrato de catálogo).
  */
 export function CardProduto({
+  prioridade = false,
   produto,
   idNaSecao,
   termo,
@@ -104,7 +108,11 @@ export function CardProduto({
             alt={nome}
             width={400}
             height={300}
-            unoptimized
+            // Largura do card em cada degrau da grade de `SecaoCatalogo`.
+            sizes="(min-width: 1280px) 200px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+            loading={prioridade ? "eager" : "lazy"}
+            fetchPriority={prioridade ? "high" : undefined}
+            unoptimized={!imagemOtimizavel(foto)}
             className="size-full object-cover"
           />
         ) : (

@@ -26,6 +26,7 @@ import {
   derivarContadorObservacao,
 } from "@/lib/utils/contadorObservacao";
 import { formatarMoeda } from "@/lib/utils/formatarMoeda";
+import { imagemOtimizavel } from "@/lib/utils/imagemOtimizavel";
 import { fotoSegura } from "@/lib/utils/fotoSegura";
 import { calcularSubtotal } from "@/lib/utils/calcularTotal";
 import type { GrupoOpcional } from "@/lib/supabase/queries/produtos";
@@ -263,7 +264,7 @@ export function ProdutoModal({
           alt={produto.nome}
           fill
           sizes="(max-width: 768px) 100vw, 512px"
-          unoptimized
+          unoptimized={!imagemOtimizavel(foto)}
           className={`object-cover ${
             disponivel ? "" : "[filter:grayscale(0.7)_brightness(0.75)]"
           }`}
