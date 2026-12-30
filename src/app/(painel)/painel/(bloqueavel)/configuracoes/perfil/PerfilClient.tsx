@@ -49,7 +49,7 @@ export type PerfilInicial = {
   endereco_estado: string | null;
 };
 
-const BASE_VITRINE = "https://irango.com.br/loja";
+const BASE_VITRINE = "https://irango.vercel.app/loja";
 
 /**
  * Converte o WhatsApp armazenado (`55DDXXXXXXXXX`) para o número nacional
@@ -436,8 +436,8 @@ export function PerfilClient({
               <Label htmlFor="perfil-slug">Link da sua vitrine</Label>
               <div className="flex items-center gap-2">
                 <div className="flex h-8 w-full items-center rounded-lg border border-input bg-background pl-2.5 text-sm focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
-                  <span className="shrink-0 text-muted-foreground">
-                    irango.com.br/loja/
+                  <span className="shrink-0 text-xs text-muted-foreground sm:text-sm">
+                    {BASE_VITRINE.replace("https://", "")}/
                   </span>
                   <input
                     id="perfil-slug"

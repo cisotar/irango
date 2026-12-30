@@ -32,7 +32,7 @@
 
 ### Para o lojista
 
-- Vitrine pública com URL própria: `irango.com.br/loja/minha-loja`
+- Vitrine pública com URL própria: `irango.vercel.app/loja/minha-loja`
 - Painel de gestão completo:
   - Catálogo de produtos (adicionar, editar, remover, disponibilidade)
   - Categorias de produtos
@@ -171,7 +171,7 @@ Detalhes técnicos de LGPD (base legal, minimização, retenção) em `reference
 
 ### Fase 2
 
-- Subdomínio por loja: `minha-loja.irango.com.br`
+- Subdomínio por loja: `minha-loja.<domínio-próprio>` (domínio ainda não escolhido)
 - Notificação em tempo real de pedido (Supabase Realtime)
 - App mobile PWA instalável
 

@@ -127,7 +127,7 @@ export default function Home() {
               <div className="passo rv" style={atraso(120)}>
                 <span className="n">2</span>
                 <div className="demo">
-                  <div className="linkbox">🔗 irango.app/loja/sua-padaria <span className="cp">Copiar</span></div>
+                  <div className="linkbox">🔗 irango.vercel.app/loja/sua-padaria <span className="cp">Copiar</span></div>
                   <small style={{ color: "var(--muted)", textAlign: "center" }}>Cole na bio do Instagram, no status ou no cartão.</small>
                 </div>
                 <h3>Compartilhe o link</h3>
