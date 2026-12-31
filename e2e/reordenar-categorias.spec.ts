@@ -46,21 +46,35 @@ test("arrastar pela alça reordena sem rolar a página", async ({ page, context 
   const deslocamento = segunda.y - caixa.y + segunda.height / 2;
   const scrollAntes = await page.evaluate(() => window.scrollY);
 
+  // Cada arrasto só é gravado após o debounce. Sem esperar a resposta, o gesto
+  // seguinte cai sobre a animação de soltar, e o teste pode fechar o navegador
+  // antes de o desfazer chegar ao banco.
+  const gravacao = () =>
+    page.waitForResponse(
+      (r) => r.request().method() === "POST" && r.url().includes("/painel/produtos"),
+    );
+
   const cdp = await context.newCDPSession(page);
   const centro = { x: caixa.x + caixa.width / 2, y: caixa.y + caixa.height / 2 };
+  const primeiraGravacao = gravacao();
   await arrastarComToque(cdp, centro, deslocamento);
 
   await expect.poll(nomes).not.toEqual(antes);
   expect(await page.evaluate(() => window.scrollY)).toBe(scrollAntes);
 
+  await primeiraGravacao;
+  await expect(page.getByText("Ordem salva")).toBeVisible();
+
   // Desfaz: o último movimento volta a ordem original na loja de teste.
   const depois = await nomes();
   const nova = (await alcas.nth(1).boundingBox())!;
+  const segundaGravacao = gravacao();
   await arrastarComToque(
     cdp,
     { x: nova.x + nova.width / 2, y: nova.y + nova.height / 2 },
     -deslocamento,
   );
   await expect.poll(nomes).toEqual(antes);
+  await segundaGravacao;
   expect(depois).not.toEqual(antes);
 });

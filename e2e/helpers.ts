@@ -1,6 +1,6 @@
 import type { CDPSession, Page } from "@playwright/test";
 
-/** Credenciais da loja de teste ("Lanches base"). Nunca em código: só por env. */
+/** Credenciais do dono de uma loja de teste. Nunca em código: só por env. */
 export const credenciais = {
   email: process.env.E2E_EMAIL,
   senha: process.env.E2E_SENHA,
