@@ -18,3 +18,11 @@ loja de teste com poucos dados. Tempo do clique no menu até o título da tela
 
 **Decisão (2026-12-31):** `loading.tsx` removido. Celular com internet lenta não é
 o público-alvo, então o piso de 300 ms não se paga.
+
+## Produção (mediana de 4 voltas, desktop, sem limite de rede)
+
+| Tela | #204 com esqueleto | #206 sem esqueleto (1c6fec3) |
+|---|---|---|
+| Pedidos | 418 ms | 336 ms |
+| Produtos | 413 ms | 364 ms |
+| Cupons | 363 ms | 201 ms |
