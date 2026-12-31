@@ -15,3 +15,6 @@ loja de teste com poucos dados. Tempo do clique no menu até o título da tela
   por até 300 ms depois de mostrar um fallback (`FALLBACK_THROTTLE_MS`): em tela
   rápida, o conteúdo chega **mais tarde**. Em rede lenta o piso pesa menos (não medido).
 - Alternativa a avaliar: indicador no item do menu com `useLinkStatus`, sem fallback.
+
+**Decisão (2026-12-31):** `loading.tsx` removido. Celular com internet lenta não é
+o público-alvo, então o piso de 300 ms não se paga.
