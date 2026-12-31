@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
 import { buscarPedidoDoDono } from "@/lib/supabase/queries/pedidos";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { variantesHabilitadas } from "@/lib/utils/variantesHabilitadas";
 import { DetalhePedido } from "@/components/painel/DetalhePedido";
 import { registrarFreteCombinado } from "@/lib/actions/freteCombinado";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Detalhe do pedido (issue 049) — casca fina (issue 125).
@@ -41,7 +41,7 @@ export default async function DetalhePedidoPage({
 
   // 2ª leitura sob RLS (MESMO client autenticado): entitlement de impressão
   // decidido no servidor. `variantesHabilitadas` é fail-closed (null → []).
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   const modulosImpressao = variantesHabilitadas(loja);
 
   return (

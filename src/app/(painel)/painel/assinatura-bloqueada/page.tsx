@@ -1,9 +1,8 @@
 import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
-import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { CardStatusAssinatura } from "@/components/painel/StatusAssinatura";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Tela de reativação (issue 060). Server Component READ-ONLY.
@@ -13,9 +12,7 @@ import { CardStatusAssinatura } from "@/components/painel/StatusAssinatura";
  * NENHUMA mutation — o billing é gravado só pelo webhook (057).
  */
 export default async function AssinaturaBloqueadaPage(): Promise<ReactElement> {
-  const supabase = await createClient();
-
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

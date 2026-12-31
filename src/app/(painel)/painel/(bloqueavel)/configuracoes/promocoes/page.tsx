@@ -2,7 +2,6 @@ import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { buscarCategorias } from "@/lib/supabase/queries/categorias";
 import { listarModaisSazonaisDoDono } from "@/lib/supabase/queries/modaisSazonais";
 import {
@@ -14,6 +13,7 @@ import {
 } from "@/lib/actions/modalSazonal";
 import { montarLinhasModalSazonal } from "./montarLinhasModalSazonal";
 import { PromocoesClient } from "./PromocoesClient";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * O estado de cada modal ("Ativo"/"Rascunho"/"Fora da janela") é AO VIVO: muda
@@ -37,7 +37,7 @@ export const dynamic = "force-dynamic";
 export default async function PromocoesPage(): Promise<ReactElement> {
   const supabase = await createClient();
 
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

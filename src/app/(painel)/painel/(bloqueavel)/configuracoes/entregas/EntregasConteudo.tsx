@@ -2,7 +2,6 @@ import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { listarZonasParaEdicao } from "@/lib/supabase/queries/entregaPagamento";
 import {
   definirFormaFrete,
@@ -12,6 +11,7 @@ import {
 import { temCoordenadas } from "@/lib/actions/patches-loja";
 import { modalidadesDaLoja } from "@/lib/utils/modalidadesEntrega";
 import { EntregasClient } from "./EntregasClient";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Conteúdo da tela de zonas de entrega (issue 046; extraído na 368, DD5).
@@ -34,7 +34,7 @@ export async function EntregasConteudo({
 }): Promise<ReactElement> {
   const supabase = await createClient();
 
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

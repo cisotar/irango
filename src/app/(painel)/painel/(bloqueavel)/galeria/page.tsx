@@ -15,7 +15,7 @@ import {
   contarOriginaisDaLoja,
   listarImagensDaLoja,
 } from "@/lib/supabase/queries/imagens";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Galeria do lojista (specs/galeria-imagens-loja.md, página 1). Server
@@ -31,7 +31,7 @@ import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 export default async function GaleriaPage(): Promise<ReactElement> {
   const supabase = await createClient();
 
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

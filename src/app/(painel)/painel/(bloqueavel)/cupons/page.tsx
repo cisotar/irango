@@ -2,10 +2,10 @@ import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { listarCuponsDoDono } from "@/lib/supabase/queries/entregaPagamento";
 import { criarCupom, atualizarCupom, removerCupom } from "@/lib/actions/cupom";
 import { CuponsClient } from "./CuponsClient";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Página de gestão de cupons (issue 045). Server Component.
@@ -17,7 +17,7 @@ import { CuponsClient } from "./CuponsClient";
 export default async function CuponsPage(): Promise<ReactElement> {
   const supabase = await createClient();
 
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

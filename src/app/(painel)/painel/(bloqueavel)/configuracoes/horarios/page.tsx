@@ -1,11 +1,10 @@
 import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
-import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import type { Horarios } from "@/lib/utils/lojaAberta";
 import { salvarHorarios } from "@/lib/actions/loja";
 import { HorariosClient } from "./HorariosClient";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Página de horários (issue 041). Server Component.
@@ -15,9 +14,7 @@ import { HorariosClient } from "./HorariosClient";
  * `horarios`/`timezone` da loja alimentam o preview de "Aberta agora".
  */
 export default async function HorariosPage(): Promise<ReactElement> {
-  const supabase = await createClient();
-
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

@@ -2,7 +2,6 @@ import type { ReactElement } from "react";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
-import { buscarLojaDoDono } from "@/lib/supabase/queries/lojas";
 import { buscarCardapiosDoPainel } from "@/lib/supabase/queries/cardapios";
 import {
   ligarDesligarCardapio,
@@ -18,6 +17,7 @@ import {
 } from "@/lib/utils/contarProdutosEscondidos";
 import { ROTA_CARDAPIOS_LOJISTA } from "@/lib/utils/rotasCardapios";
 import { CardapiosClient, type LinhaCardapio } from "./CardapiosClient";
+import { lojaDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * O estado de cada cardápio é AO VIVO: ele muda com a passagem do tempo, não
@@ -40,7 +40,7 @@ export const dynamic = "force-dynamic";
 export default async function CardapiosPage(): Promise<ReactElement> {
   const supabase = await createClient();
 
-  const loja = await buscarLojaDoDono(supabase);
+  const loja = await lojaDoRequest();
   if (loja == null) {
     redirect("/painel");
   }

@@ -1,9 +1,7 @@
-import { cache, type ReactNode, type ReactElement } from "react";
+import type { ReactNode, ReactElement } from "react";
 import { redirect } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
-import { createClient } from "@/lib/supabase/server";
 import {
-  buscarLojaDoDono,
   type LojaCompleta,
 } from "@/lib/supabase/queries/lojas";
 import {
@@ -11,10 +9,7 @@ import {
   decidirPrimeirosPassos,
 } from "@/lib/utils/acessoPainel";
 import { ROTA_PRIMEIROS_PASSOS } from "@/lib/utils/primeirosPassos";
-
-// Dedup do I/O de loja no request (o layout pai também busca). `cache` fora de um
-// render de RSC apenas repassa a chamada (não lança) — comportamento seguro.
-const buscarLojaCache = cache(buscarLojaDoDono);
+import { lojaDoRequest, usuarioDoRequest } from "@/lib/auth/sessaoPainel";
 
 /**
  * Gate de assinatura POSICIONAL (issue 142). Server Component aninhado que
@@ -36,9 +31,8 @@ export default async function BloqueavelLayout({
 }): Promise<ReactElement | ReactNode> {
   let loja: LojaCompleta | null;
   try {
-    const supabase = await createClient();
-    const user: User | null = (await supabase.auth.getUser()).data.user;
-    loja = user ? await buscarLojaCache(supabase) : null;
+    const user: User | null = await usuarioDoRequest();
+    loja = user ? await lojaDoRequest() : null;
   } catch (e) {
     console.error("[gateAssinatura]", e);
     redirect("/login?erro=sessao");

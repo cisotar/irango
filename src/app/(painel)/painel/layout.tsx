@@ -5,7 +5,6 @@ import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import {
-  buscarLojaDoDono,
   garantirLojaDoDono,
   type LojaCompleta,
 } from "@/lib/supabase/queries/lojas";
@@ -28,6 +27,7 @@ import {
 import { ChromeAssistente } from "@/components/painel/ChromeAssistente";
 import { AvisoEnderecoLoja } from "@/components/painel/AvisoEnderecoLoja";
 import type { Horarios } from "@/lib/utils/lojaAberta";
+import { lojaDoRequest, usuarioDoRequest } from "@/lib/auth/sessaoPainel";
 
 export const metadata: Metadata = {
   manifest: "/painel/manifest.webmanifest",
@@ -60,10 +60,10 @@ export default async function PainelLayout({
   let papeis: Papel[];
   try {
     const supabase = await createClient();
-    user = (await supabase.auth.getUser()).data.user;
+    user = await usuarioDoRequest();
     [loja, papeis] = user
       ? await Promise.all([
-          buscarLojaDoDono(supabase),
+          lojaDoRequest(),
           buscarPapeisDoUsuario(supabase, user.id),
         ])
       : [null, []];
